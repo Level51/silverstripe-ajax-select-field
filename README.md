@@ -132,8 +132,8 @@ AjaxMultiSelectField::create('MyField', 'My Field Label')
 
 ## Requirements
 
--   SilverStripe ^4 | ^5
--   PHP >=7.1
+-   SilverStripe ^6
+-   PHP ^8.3
 -   ext-json
 
 ## Maintainer

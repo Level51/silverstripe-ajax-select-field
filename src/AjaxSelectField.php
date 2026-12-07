@@ -72,7 +72,8 @@ class AjaxSelectField extends FormField
      */
     public function getPayload(): string
     {
-        $locale =  ($user = Security::getCurrentUser()) ? $user->Locale : i18n::get_locale();
+        $user = Security::getCurrentUser();
+        $locale = ($user && $user->Locale) ? $user->Locale : i18n::get_locale();
         
         return json_encode(
             [
@@ -99,7 +100,7 @@ class AjaxSelectField extends FormField
      */
     private function getValueForComponent()
     {
-        if ($value = $this->Value()) {
+        if ($value = $this->getValue()) {
             if ($this->idOnlyMode) {
                 return $value;
             }

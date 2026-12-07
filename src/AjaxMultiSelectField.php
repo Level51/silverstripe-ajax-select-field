@@ -3,6 +3,7 @@
 namespace Level51\AjaxSelectField;
 
 use SilverStripe\Forms\FormField;
+use SilverStripe\i18n\i18n;
 use SilverStripe\Security\Security;
 use SilverStripe\View\Requirements;
 
@@ -126,12 +127,15 @@ class AjaxMultiSelectField extends FormField
      */
     public function getPayload(): string
     {
+        $user = Security::getCurrentUser();
+        $locale = ($user && $user->Locale) ? $user->Locale : i18n::get_locale();
+
         return json_encode(
             [
                 'id'     => $this->ID(),
                 'name'   => $this->getName(),
                 'value'  => $this->getValueForComponent(),
-                'lang'   => substr(Security::getCurrentUser()->Locale, 0, 2),
+                'lang'   => substr($locale, 0, 2),
                 'config' => [
                     'minSearchChars'     => $this->minSearchChars,
                     'searchEndpoint'     => $this->searchEndpoint ?: $this->Link('search'),
@@ -153,7 +157,7 @@ class AjaxMultiSelectField extends FormField
      */
     private function getValueForComponent(): ?array
     {
-        if ($value = $this->Value()) {
+        if ($value = $this->getValue()) {
             return json_decode($value, true);
         }
 
